@@ -188,18 +188,13 @@ export default function FeaturedProducts() {
                   </Link>
 
                   {/* Row 4: Weight/Volume Black Pill */}
-                  <div className="mb-2">
+                  <div className="mb-3">
                     <span className="inline-block px-2.5 py-0.5 rounded-full bg-black text-white text-[10px] sm:text-[11px] font-bold font-sans">
                       {product.volume}
                     </span>
                   </div>
 
-                  {/* Row 5: Truncated Description */}
-                  <p className="text-[11px] sm:text-xs text-gray-500 line-clamp-2 leading-relaxed mb-3 font-sans">
-                    {product.description}
-                  </p>
-
-                  {/* Row 6: Price & Save Pill */}
+                  {/* Row 5: Price & Save Pill */}
                   <div className="mt-auto pt-2 border-t border-gray-100">
                     <div className="flex flex-wrap items-baseline gap-1.5 mb-3">
                       <span className="text-sm sm:text-base font-bold text-gray-900 font-sans">

@@ -631,14 +631,11 @@ export default function ProductDetailClient({ product }) {
                 </Link>
                 <div className="p-6 flex flex-col flex-1">
                   <Link href={`/products/${recProduct.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`}>
-                    <h3 className="font-normal font-serif text-brand-ink text-lg line-clamp-1 mb-2 group-hover:text-brand-deep transition-colors">
+                    <h3 className="font-normal font-serif text-brand-ink text-lg line-clamp-2 mb-4 group-hover:text-brand-deep transition-colors">
                       {recProduct.name}
                     </h3>
                   </Link>
-                  <p className="text-brand-muted text-xs sm:text-sm line-clamp-2 mb-6 flex-1 font-sans">
-                    {recProduct.description}
-                  </p>
-                  <div className="flex items-end justify-between mt-auto">
+                  <div className="flex items-end justify-between mt-auto pt-2">
                     <div className="flex flex-col">
                       <span className="text-[10px] text-brand-muted line-through mb-1">₹{recProduct.mrp}</span>
                       <span className="text-lg font-normal font-serif text-brand-ink">₹{recProduct.price}</span>

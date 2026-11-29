@@ -175,17 +175,12 @@ export default function OurProducts() {
 
                   {/* Row 3: Product Title */}
                   <Link href={`/products/${productSlug}`}>
-                    <h3 className="text-sm sm:text-base font-bold text-gray-900 font-sans leading-snug hover:text-brand-deep transition-colors line-clamp-2 mb-2">
+                    <h3 className="text-sm sm:text-base font-bold text-gray-900 font-sans leading-snug hover:text-brand-deep transition-colors line-clamp-2 mb-3">
                       {product.name}
                     </h3>
                   </Link>
 
-                  {/* Row 4: Truncated Description */}
-                  <p className="text-[11px] sm:text-xs text-gray-500 line-clamp-2 leading-relaxed mb-4 font-sans">
-                    {product.description}
-                  </p>
-
-                  {/* Row 5: View Details Link (Without Rate and Buy Now) */}
+                  {/* Row 4: View Details Link (Without Rate and Buy Now) */}
                   <div className="mt-auto pt-3 border-t border-gray-100">
                     <Link
                       href={`/products/${productSlug}`}
