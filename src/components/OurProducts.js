@@ -59,7 +59,7 @@ export default function OurProducts() {
       category: 'Lip Care',
       volume: '10 g',
       description: 'Deeply moisturizes and repairs dry, cracked lips overnight.',
-      topBadge: 'Results in 7 Days',
+      topBadge: 'Results in 1 Month',
       tags: ['Dark Lips', 'Lip Pigmentation'],
       reviewsCount: '1347',
       indiaPrice: '599',
