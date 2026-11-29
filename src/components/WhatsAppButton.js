@@ -14,7 +14,7 @@ export default function WhatsAppButton() {
   return (
     <button
       onClick={() => openWhatsAppModal("Hi Whitely! I would like to enquire about products and place an order.")}
-      className="lg:hidden fixed bottom-6 right-5 z-[9999] w-12 h-12 rounded-full flex items-center justify-center shadow-2xl hover:scale-105 active:scale-95 transition-all duration-300 bg-[#25D366] text-white cursor-pointer border border-white/40"
+      className="lg:hidden fixed bottom-5 right-5 sm:bottom-6 sm:right-6 z-[9990] w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:scale-105 active:scale-95 transition-all duration-300 bg-[#25D366] text-white cursor-pointer border border-white/40"
       aria-label="Order on WhatsApp"
     >
       <svg

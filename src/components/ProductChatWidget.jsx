@@ -220,11 +220,11 @@ export default function ProductChatWidget() {
               }
             }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-[160px] sm:bottom-[96px] right-6 z-[9999] w-14 h-14 rounded-full flex items-center justify-center shadow-lg bg-brand-pale border border-brand-ink/10 hover:bg-brand-deep hover:text-brand-base transition-colors duration-300 text-brand-ink cursor-pointer group"
+            className="fixed bottom-[78px] sm:bottom-[84px] lg:bottom-6 right-5 sm:right-6 z-[9999] w-12 h-12 rounded-full flex items-center justify-center shadow-lg bg-brand-pale border border-brand-ink/10 hover:bg-brand-deep hover:text-brand-base transition-colors duration-300 text-brand-ink cursor-pointer group"
             aria-label="Open product assistant"
           >
-            <MessageCircle className="w-6 h-6 absolute transition-opacity duration-300 group-hover:opacity-0" />
-            <Sparkles className="w-6 h-6 absolute opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+            <MessageCircle className="w-5 h-5 absolute transition-opacity duration-300 group-hover:opacity-0" />
+            <Sparkles className="w-5 h-5 absolute opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
           </motion.button>
         )}
       </AnimatePresence>
