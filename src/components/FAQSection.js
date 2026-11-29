@@ -92,8 +92,8 @@ export default function FAQSection() {
             </button>
           </div>
 
-          {/* Right Column: Visual Showcase (Matching Image 5) */}
-          <div className="lg:col-span-5 flex justify-center sticky top-28">
+          {/* Right Column: Visual Showcase (Hidden on Mobile) */}
+          <div className="hidden lg:flex lg:col-span-5 justify-center sticky top-28">
             <div className="relative w-full aspect-[4/3] sm:aspect-square max-w-md rounded-2xl overflow-hidden shadow-lg border border-gray-100 bg-[#FAF8FC]">
               <Image
                 src="/handlotion-new.jpeg"
