@@ -1,22 +1,9 @@
 import './globals.css'
-import { Raleway, Fraunces } from 'next/font/google'
 import WhatsAppProvider from '../components/WhatsAppProvider'
 import { AuthProvider } from '../context/AuthContext'
 import { CartProvider } from '../context/CartContext'
-
-const raleway = Raleway({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
-  display: 'swap',
-  variable: '--font-raleway',
-})
-
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  display: 'swap',
-  variable: '--font-fraunces',
-})
+import WhatsAppButton from '../components/WhatsAppButton'
+import ProductChatWidget from '../components/ProductChatWidget'
 
 export const metadata = {
   title: "Whitely Beauty", 
@@ -30,12 +17,9 @@ export const metadata = {
   },
 }
 
-import WhatsAppButton from '../components/WhatsAppButton'
-import ProductChatWidget from '../components/ProductChatWidget'
-
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${raleway.variable} ${fraunces.variable} overflow-x-hidden text-brand-ink bg-brand-base`}>
+    <html lang="en" className="overflow-x-hidden text-brand-ink bg-brand-base">
       <body className="overflow-x-hidden font-sans">
         <AuthProvider>
           <CartProvider>
