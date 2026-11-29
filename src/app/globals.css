@@ -2,11 +2,70 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Prevent horizontal overflow */
+/* Chillax Font Family */
+@font-face {
+  font-family: 'Chillax';
+  src: url('/fonts/chillax/Chillax-Variable.woff2') format('woff2'),
+       url('/fonts/chillax/Chillax-Variable.woff') format('woff'),
+       url('/fonts/chillax/Chillax-Variable.ttf') format('truetype');
+  font-weight: 200 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Chillax';
+  src: url('/fonts/chillax/Chillax-Regular.woff2') format('woff2'),
+       url('/fonts/chillax/Chillax-Regular.woff') format('woff'),
+       url('/fonts/chillax/Chillax-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Chillax';
+  src: url('/fonts/chillax/Chillax-Medium.woff2') format('woff2'),
+       url('/fonts/chillax/Chillax-Medium.woff') format('woff'),
+       url('/fonts/chillax/Chillax-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Chillax';
+  src: url('/fonts/chillax/Chillax-Semibold.woff2') format('woff2'),
+       url('/fonts/chillax/Chillax-Semibold.woff') format('woff'),
+       url('/fonts/chillax/Chillax-Semibold.ttf') format('truetype');
+  font-weight: 600;
+  font-display: swap;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Chillax';
+  src: url('/fonts/chillax/Chillax-Bold.woff2') format('woff2'),
+       url('/fonts/chillax/Chillax-Bold.woff') format('woff'),
+       url('/fonts/chillax/Chillax-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-display: swap;
+  font-style: normal;
+}
+
+:root {
+  --font-chillax: 'Chillax', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-raleway: 'Chillax', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Prevent horizontal overflow & set Chillax base */
 html, body {
   overflow-x: hidden;
   width: 100%;
   position: relative;
+  font-family: 'Chillax', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 /* Navbar link underline animation */
@@ -41,27 +100,39 @@ html, body {
   scrollbar-width: none;  /* Firefox */
 }
 
-/* Marquee Animation */
+/* Marquee Animations */
 .marquee-container {
   display: flex;
   width: max-content;
-  animation: marquee 8s linear infinite;
 }
 
-.marquee-content {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  padding-right: 2rem;
-}
-
-@keyframes marquee {
+@keyframes marquee-scroll {
   0% {
-    transform: translateX(100%);
+    transform: translateX(0%);
   }
   100% {
-    transform: translateX(-100%);
+    transform: translateX(-50%);
   }
+}
+
+.animate-marquee-smooth {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 32s linear infinite;
+}
+
+.animate-marquee-smooth:hover {
+  animation-play-state: paused;
+}
+
+.animate-marquee-banner {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 24s linear infinite;
+}
+
+.animate-marquee-banner:hover {
+  animation-play-state: paused;
 }
 
 @keyframes shimmer {

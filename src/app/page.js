@@ -1,10 +1,15 @@
 import Navbar from '../components/Navbar'
 import ProductHero from '../components/ProductHero'
+import TrustBadgesMarquee from '../components/TrustBadgesMarquee'
 import FeaturedProducts from '../components/FeaturedProducts'
+import WhyChooseWhitely from '../components/WhyChooseWhitely'
 import OurProducts from '../components/OurProducts'
+import ActiveIngredientsMatrix from '../components/ActiveIngredientsMatrix'
 import BestSkincare from '../components/BestSkincare'
 import HowToUse from '../components/HowToUse'
 import TestimonialSection from '../components/TestimonialSection'
+import OurStorySection from '../components/OurStorySection'
+import FAQSection from '../components/FAQSection'
 import InstagramFeed from '../components/InstagramFeed'
 import Footer from '../components/Footer'
 import LoadingScreen from '../components/LoadingScreen'
@@ -44,8 +49,11 @@ export default function Home() {
       <LoadingScreen />
       <Navbar />
       <ProductHero />
+      <TrustBadgesMarquee />
       <FeaturedProducts />
+      <WhyChooseWhitely />
       <OurProducts />
+      <ActiveIngredientsMatrix />
       <BestSkincare />
       <HowToUse />
       <TestimonialSection
@@ -53,6 +61,8 @@ export default function Home() {
         subtitle="Real reviews from real customers who love Whitely products"
         testimonials={testimonials}
       />
+      <OurStorySection />
+      <FAQSection />
       <InstagramFeed />
       <Footer />
     </>

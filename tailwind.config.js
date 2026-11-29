@@ -8,8 +8,9 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-raleway)', 'sans-serif'],
-        serif: ['var(--font-raleway)', 'sans-serif'],
+        sans: ['Chillax', 'var(--font-chillax)', 'var(--font-raleway)', 'sans-serif'],
+        serif: ['Chillax', 'var(--font-chillax)', 'var(--font-raleway)', 'sans-serif'],
+        chillax: ['Chillax', 'sans-serif'],
       },
       colors: {
         brand: {

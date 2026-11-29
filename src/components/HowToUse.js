@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react'
 import Image from 'next/image'
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion'
 import { Sparkles, ChevronLeft, ChevronRight } from 'lucide-react'
+import CurvedUnderline from './CurvedUnderline'
 
 /**
  * @typedef {Object} RoutineStep
@@ -230,7 +231,7 @@ export default function HowToUse() {
     <section
       id="how-to-use"
       aria-label="How to Use Simple Skincare Routine"
-      className="w-full py-16 sm:py-20 lg:py-28 pb-28 sm:pb-32 lg:pb-36 bg-brand-soft relative overflow-hidden"
+      className="w-full py-12 sm:py-16 bg-[#FAF8FC] relative overflow-hidden"
     >
       {/* Decorative top border & subtle ambient glow */}
       <div className="absolute top-0 left-0 w-full h-[1px] bg-brand-ink/10" />
@@ -261,15 +262,7 @@ export default function HowToUse() {
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal font-serif text-brand-ink tracking-tight">
             How to Use
           </h2>
-
-          {/* Signature Motif Divider */}
-          <div className="flex items-center justify-center mt-5 mb-8">
-            <div className="h-[1px] w-12 bg-brand-ink/20" />
-            <span className="mx-4 text-brand-ink/40 text-base select-none" aria-hidden="true">
-              ✦
-            </span>
-            <div className="h-[1px] w-12 bg-brand-ink/20" />
-          </div>
+          <CurvedUnderline className="w-28 sm:w-36 h-3 mx-auto mt-2 mb-8 text-[#6B4E9E]" />
 
           {/* Segmented Routine Toggle */}
           <div className="flex justify-center">

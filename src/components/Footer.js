@@ -25,7 +25,7 @@ export default function Footer() {
   }
 
   return (
-    <footer className="w-full bg-brand-ink pt-16 lg:pt-24 pb-8 border-t border-brand-ink/10">
+    <footer className="w-full bg-[#1A1625] pt-12 lg:pt-16 pb-8 border-t border-brand-ink/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Footer Content */}
         <motion.div 
