@@ -68,7 +68,7 @@ export default function FeaturedProducts() {
       indiaMRP: '799',
       qatarPrice: '50',
       saveAmount: '200',
-      image: '/lipbalm-thumb.jpeg',
+      image: '/lipbalm-new.jpeg',
     },
     {
       id: 4,

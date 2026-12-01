@@ -61,7 +61,7 @@ export default function CartPage() {
         ...p,
         resolvedPrice: 599,
         resolvedMrp: 799,
-        image: p?.images?.[0] || p?.image || '/lipbalm-thumb.jpeg'
+        image: p?.images?.[0] || p?.image || '/lipbalm-new.jpeg'
       }
     }
 
