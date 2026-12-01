@@ -175,7 +175,7 @@ export default function OurProducts() {
 
                   {/* Row 3: Product Title */}
                   <Link href={`/products/${productSlug}`}>
-                    <h3 className="text-sm sm:text-base font-bold text-gray-900 font-sans leading-snug hover:text-brand-deep transition-colors line-clamp-2 mb-3">
+                    <h3 className="text-sm sm:text-base font-medium text-gray-900 font-sans leading-snug hover:text-brand-deep transition-colors line-clamp-2 mb-3">
                       {product.name}
                     </h3>
                   </Link>

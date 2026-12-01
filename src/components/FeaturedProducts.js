@@ -182,7 +182,7 @@ export default function FeaturedProducts() {
 
                   {/* Row 3: Product Title */}
                   <Link href={`/products/${productSlug}`}>
-                    <h3 className="text-sm sm:text-base font-bold text-gray-900 font-sans leading-snug hover:text-brand-deep transition-colors line-clamp-2 mb-2">
+                    <h3 className="text-sm sm:text-base font-medium text-gray-900 font-sans leading-snug hover:text-brand-deep transition-colors line-clamp-2 mb-2">
                       {product.name}
                     </h3>
                   </Link>
@@ -197,7 +197,7 @@ export default function FeaturedProducts() {
                   {/* Row 5: Price & Save Pill */}
                   <div className="mt-auto pt-2 border-t border-gray-100">
                     <div className="flex flex-wrap items-baseline gap-1.5 mb-3">
-                      <span className="text-sm sm:text-base font-bold text-gray-900 font-sans">
+                      <span className="text-sm sm:text-base font-medium text-gray-900 font-sans">
                         Rs. {Number(product.indiaPrice).toLocaleString('en-IN')}.00
                       </span>
                       {product.indiaMRP && (
