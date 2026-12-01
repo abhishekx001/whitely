@@ -94,10 +94,10 @@ export default function FeaturedProducts() {
       topBadge: 'Bio-Cleanse',
       tags: ['Tan Removal', 'Glow'],
       reviewsCount: '1420',
-      indiaPrice: '299',
+      indiaPrice: '349',
       indiaMRP: '399',
       qatarPrice: '30',
-      saveAmount: '100',
+      saveAmount: '50',
       image: '/soap-new.jpeg',
     }
   ]

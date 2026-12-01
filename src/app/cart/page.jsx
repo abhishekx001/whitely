@@ -81,7 +81,7 @@ export default function CartPage() {
       const p = products.find(p => p.slug?.includes('soap'))
       return {
         ...p,
-        resolvedPrice: 299,
+        resolvedPrice: 349,
         resolvedMrp: 399,
         image: p?.images?.[0] || p?.image || '/soap-new.jpeg'
       }

@@ -218,9 +218,9 @@ export const products = [
     description: 'Deep cleansing for brighter, clearer skin. Gentle exfoliation removes dead skin cells and evens out skin tone.',
     image: '/soap-new.jpeg',
     images: ['/soap-new.jpeg', '/soap-new1.jpeg', '/soap-new2.jpeg'],
-    price: '299',
+    price: '349',
     mrp: '399',
-    discountPercent: '25% OFF',
+    discountPercent: '13% OFF',
     rating: 4.8,
     reviewCount: '520 reviews',
     benefits: [
