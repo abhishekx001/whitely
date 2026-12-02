@@ -1,5 +1,7 @@
 import { products } from '../../../data/products'
 import ProductDetailClient from './ProductDetailClient'
+import Navbar from '../../../components/Navbar'
+import Footer from '../../../components/Footer'
 import { notFound } from 'next/navigation'
 
 export async function generateStaticParams() {
@@ -25,5 +27,11 @@ export default function ProductPage({ params }) {
     notFound()
   }
 
-  return <ProductDetailClient product={product} />
+  return (
+    <>
+      <Navbar showAnnouncements={false} />
+      <ProductDetailClient product={product} />
+      <Footer />
+    </>
+  )
 }

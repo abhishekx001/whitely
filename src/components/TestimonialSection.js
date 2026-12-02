@@ -10,6 +10,7 @@ export default function TestimonialSection({
   title,
   subtitle,
   testimonials,
+  compact = false,
 }) {
   const scrollContainerRef = useRef(null)
   const sectionRef = useRef(null)
@@ -128,14 +129,14 @@ export default function TestimonialSection({
   }
 
   return (
-    <section ref={sectionRef} id="reviews" className="w-full bg-[#FAF8FC] py-12 sm:py-16">
-      <div className="container mx-auto max-w-7xl px-4">
+    <section ref={sectionRef} id="reviews" className={`w-full bg-[#FAF8FC] ${compact ? 'py-8 sm:py-12 border-t border-brand-ink/10' : 'py-12 sm:py-16'}`}>
+      <div className="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Section Header Matching Image 3 */}
-        <div className="text-center mb-10 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-sans text-gray-900 tracking-tight">
-            Watch the Real-Life Results
+        <div className={`text-center ${compact ? 'mb-6 sm:mb-10' : 'mb-10 sm:mb-12'}`}>
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold font-serif text-brand-ink tracking-tight">
+            {title || 'Watch the Real-Life Results'}
           </h2>
-          <CurvedUnderline className="w-32 sm:w-44 h-3 mx-auto mt-2 text-[#6B4E9E]" />
+          <CurvedUnderline className="w-28 sm:w-40 h-3 mx-auto mt-2 text-[#6B4E9E]" />
         </div>
 
         {/* Testimonials Carousel */}

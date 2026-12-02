@@ -6,7 +6,7 @@ import CurvedUnderline from './CurvedUnderline'
 import { ChevronDown } from 'lucide-react'
 import { useWhatsApp } from '../hooks/useWhatsApp'
 
-export default function FAQSection() {
+export default function FAQSection({ compact = false }) {
   const { openWhatsAppModal } = useWhatsApp()
   const [openIndex, setOpenIndex] = useState(0)
 
@@ -42,16 +42,16 @@ export default function FAQSection() {
   }
 
   return (
-    <section className="w-full py-12 sm:py-16 bg-white border-t border-gray-100">
+    <section className={`w-full bg-white border-t border-brand-ink/10 ${compact ? 'py-8 sm:py-12' : 'py-12 sm:py-16'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           
-          {/* Left Column: Accordion (Matching Image 5) */}
-          <div className="lg:col-span-7 flex flex-col items-start">
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-sans text-gray-900 tracking-tight">
+          {/* Left Column: Accordion */}
+          <div className="lg:col-span-7 flex flex-col items-center lg:items-start w-full">
+            <h2 className={`text-2xl sm:text-3xl lg:text-4xl tracking-tight text-center lg:text-left ${compact ? 'font-semibold font-serif text-brand-ink' : 'font-bold font-sans text-gray-900'}`}>
               Frequently Asked Questions
             </h2>
-            <CurvedUnderline className="w-32 sm:w-44 h-3 mt-2 mb-8 text-[#6B4E9E]" />
+            <CurvedUnderline className="w-28 sm:w-40 h-3 mt-2 mb-6 sm:mb-8 mx-auto lg:mx-0 text-[#6B4E9E]" />
 
             <div className="w-full divide-y divide-gray-100">
               {faqs.map((faq, index) => {

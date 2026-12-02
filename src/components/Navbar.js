@@ -6,10 +6,12 @@ import { useState, useEffect } from 'react'
 import { useWhatsApp } from '../hooks/useWhatsApp'
 import { useAuth } from '../context/AuthContext'
 import { useCart } from '../context/CartContext'
+import { Menu, Search, User, ShoppingBag, X } from 'lucide-react'
 
-export default function Navbar() {
+export default function Navbar({ showAnnouncements = true }) {
   const { openWhatsAppModal } = useWhatsApp()
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false)
   const [isScrolled, setIsScrolled] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [showSearch, setShowSearch] = useState(false)
@@ -25,12 +27,12 @@ export default function Navbar() {
   }
 
   const productsList = [
-    { name: 'Brightening Cream (80g)', image: '/cream-80g-thumbnail.jpeg' },
-    { name: 'Brightening Cream (40g)', image: '/cream-40g-thumbnail.jpeg' },
-    { name: 'Brightening Hand Lotion', image: '/handlotion-thumb.jpeg' },
-    { name: 'Lip Mask', image: '/lipbalm-new.jpeg' },
-    { name: 'Whitely Brightening Soap', image: '/soap-new.jpeg' },
-    { name: 'Sunscreen', image: '/sunscreen-new2.jpeg' }
+    { name: 'Brightening Cream (80g)', slug: 'whitely-beauty-brightening-cream-80g', image: '/cream-80g-thumbnail.jpeg' },
+    { name: 'Brightening Cream (40g)', slug: 'whitely-beauty-brightening-cream-40g', image: '/cream-40g-thumbnail.jpeg' },
+    { name: 'Brightening Hand Lotion', slug: 'whitely-beauty-brightening-hand-lotion', image: '/handlotion-thumb.jpeg' },
+    { name: 'Lip Mask', slug: 'whitely-beauty-lip-mask', image: '/lipbalm-new.jpeg' },
+    { name: 'Whitely Brightening Soap', slug: 'whitely-beauty-brightening-soap', image: '/soap-new.jpeg' },
+    { name: 'Sunscreen', slug: 'whitely-beauty-sunscreen', image: '/sunscreen-new2.jpeg' }
   ]
 
   const generateId = (name) => `product-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')}`
@@ -59,17 +61,38 @@ export default function Navbar() {
       <nav 
         className={`sticky top-0 z-50 transition-all duration-300 ease-in-out ${
           isScrolled 
-            ? 'bg-brand-base/95 backdrop-blur-md shadow-sm border-b border-brand-ink/10 py-2' 
-            : 'bg-brand-base/80 backdrop-blur-sm border-b border-transparent py-4'
+            ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100 py-2.5' 
+            : 'bg-white/95 backdrop-blur-sm border-b border-gray-100 py-3 sm:py-3.5'
         }`}
       >
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="flex items-center justify-end lg:justify-between gap-4 lg:gap-8 relative min-h-[44px]">
-            {/* Logo */}
+          <div className="flex items-center justify-between gap-2 lg:gap-8 relative min-h-[40px]">
+            {/* Left Mobile Icons: Hamburger Menu + Search */}
+            <div className="flex lg:hidden items-center gap-3 flex-shrink-0 z-20">
+              <button
+                type="button"
+                onClick={() => setIsMenuOpen(!isMenuOpen)}
+                className="p-1 text-gray-800 hover:text-[#6B4E9E] transition-colors cursor-pointer"
+                aria-label="Open menu"
+              >
+                {isMenuOpen ? <X className="w-5 h-5 stroke-[1.75]" /> : <Menu className="w-5 h-5 stroke-[1.75]" />}
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsMobileSearchOpen(!isMobileSearchOpen)}
+                className="p-1 text-gray-800 hover:text-[#6B4E9E] transition-colors cursor-pointer"
+                aria-label="Toggle search"
+              >
+                <Search className="w-5 h-5 stroke-[1.75]" />
+              </button>
+            </div>
+
+            {/* Logo (Centered on Mobile, Left on Desktop) */}
             <div className="absolute left-1/2 -translate-x-1/2 lg:static lg:transform-none flex-shrink-0 flex items-center z-10">
-              <Link href="/" className="flex flex-col items-center group">
-                <span className="text-2xl lg:text-3xl font-serif text-brand-ink tracking-tight group-hover:text-brand-deep transition-colors">Whitely</span>
-                <span className="text-[9px] lg:text-[10px] uppercase tracking-[0.3em] font-medium -mt-1 text-brand-muted font-sans group-hover:text-brand-ink transition-colors">Beauty</span>
+              <Link href="/" className="group">
+                <span className="text-2xl lg:text-3xl font-serif text-brand-ink tracking-tight group-hover:text-brand-deep transition-colors">
+                  Whitely
+                </span>
               </Link>
             </div>
 
@@ -114,9 +137,9 @@ export default function Navbar() {
                 <div className="absolute top-full left-0 right-0 mt-2 bg-brand-base border border-brand-ink/10 shadow-lg py-2 z-[100] max-h-[400px] overflow-y-auto rounded-sm">
                   {filteredProducts.length > 0 ? (
                     filteredProducts.map((product, idx) => (
-                      <a 
+                      <Link 
                         key={idx}
-                        href={`#${generateId(product.name)}`}
+                        href={`/products/${product.slug}`}
                         onMouseDown={() => {
                           setShowSearch(false);
                           setSearchQuery('');
@@ -130,7 +153,7 @@ export default function Navbar() {
                           <span className="block text-sm text-brand-ink font-serif">{product.name}</span>
                           <span className="block text-xs text-brand-muted mt-0.5 font-sans">View details</span>
                         </div>
-                      </a>
+                      </Link>
                     ))
                   ) : (
                     <div className="px-6 py-4 text-sm text-brand-muted text-center font-sans">
@@ -141,12 +164,12 @@ export default function Navbar() {
               )}
             </div>
 
-            {/* Right CTA / Mobile Menu */}
-            <div className="flex items-center flex-shrink-0 gap-3 sm:gap-4">
-              {/* WhatsApp Quick Order button */}
+            {/* Right CTA / Icons */}
+            <div className="flex items-center flex-shrink-0 gap-2.5 sm:gap-4 z-20">
+              {/* WhatsApp Quick Order button (Desktop/Tablet) */}
               <button
                 onClick={() => openWhatsAppModal("Hi Whitely! I would like to place an order.")}
-                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#25D366]/10 text-[#0f6c31] border border-[#25D366]/30 hover:bg-[#25D366] hover:text-white transition-all text-xs font-bold shadow-xs active:scale-95 cursor-pointer"
+                className="hidden lg:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#25D366]/10 text-[#0f6c31] border border-[#25D366]/30 hover:bg-[#25D366] hover:text-white transition-all text-xs font-bold shadow-xs active:scale-95 cursor-pointer"
                 aria-label="Order on WhatsApp"
               >
                 <svg className="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
@@ -155,30 +178,19 @@ export default function Navbar() {
                 <span>Quick Order</span>
               </button>
 
-              {/* Cart Icon */}
-              <Link href="/cart" className="relative p-2 text-brand-ink hover:text-brand-deep transition-colors">
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                </svg>
-                {cartItemCount > 0 && (
-                  <span className="absolute top-0 right-0 inline-flex items-center justify-center w-4 h-4 text-[9px] font-bold text-brand-base transform translate-x-1/4 -translate-y-1/4 bg-brand-deep rounded-sm">
-                    {cartItemCount}
-                  </span>
-                )}
-              </Link>
-
-              {/* User Menu / Login */}
-              <div className="hidden sm:block relative">
+              {/* User Profile / Login (Desktop Only) */}
+              <div className="hidden lg:block relative">
                 {user ? (
                   <div className="relative">
                     <button 
                       onClick={() => setShowUserMenu(!showUserMenu)}
-                      className="flex items-center justify-center w-8 h-8 rounded-sm bg-brand-soft border border-brand-ink/10 text-brand-ink font-serif hover:bg-brand-deep hover:text-brand-base transition-colors"
+                      className="flex items-center justify-center w-8 h-8 rounded-full bg-brand-soft border border-brand-ink/15 text-brand-ink text-xs font-semibold hover:bg-[#6B4E9E] hover:text-white transition-colors cursor-pointer"
+                      aria-label="Account menu"
                     >
                       {user.user_metadata?.full_name?.charAt(0) || user.email?.charAt(0) || 'U'}
                     </button>
                     {showUserMenu && (
-                      <div className="absolute right-0 mt-2 w-48 bg-brand-base shadow-lg border border-brand-ink/10 py-1 z-[100] rounded-sm">
+                      <div className="absolute right-0 mt-2 w-48 bg-brand-base shadow-lg border border-brand-ink/10 py-1 z-[100] rounded-xl">
                         <div className="px-4 py-3 border-b border-brand-ink/5">
                           <p className="text-sm font-serif text-brand-ink truncate">
                             {user.user_metadata?.full_name || 'User'}
@@ -187,7 +199,7 @@ export default function Navbar() {
                         </div>
                         <button
                           onClick={handleLogout}
-                          className="w-full text-left px-4 py-2 text-sm text-brand-ink hover:bg-brand-soft transition-colors font-sans"
+                          className="w-full text-left px-4 py-2 text-sm text-brand-ink hover:bg-brand-soft transition-colors font-sans cursor-pointer"
                         >
                           Sign out
                         </button>
@@ -195,30 +207,84 @@ export default function Navbar() {
                     )}
                   </div>
                 ) : (
-                  <Link href="/login" className="text-xs uppercase tracking-wider font-semibold text-brand-ink hover:text-brand-deep transition-colors border border-brand-ink/20 px-3 py-1.5 rounded-sm hover:border-brand-deep">
-                    Sign In
+                  <Link
+                    href="/login"
+                    className="p-1.5 text-gray-800 hover:text-[#6B4E9E] transition-colors flex items-center justify-center"
+                    aria-label="Sign in"
+                  >
+                    <User className="w-5 h-5 stroke-[1.75]" />
                   </Link>
                 )}
               </div>
 
-              <button
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="lg:hidden p-2 text-brand-ink hover:text-brand-deep transition-colors"
-              >
-                <svg className={`w-6 h-6 transition-transform duration-300 ${isMenuOpen ? 'rotate-90' : 'rotate-0'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  {isMenuOpen ? (
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M6 18L18 6M6 6l12 12" />
-                  ) : (
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4 6h16M4 12h16M4 18h16" />
-                  )}
-                </svg>
-              </button>
+              {/* Shopping Bag / Cart Icon with Circular Black Badge */}
+              <Link href="/cart" className="relative p-1.5 text-gray-800 hover:text-[#6B4E9E] transition-colors" aria-label="View Cart">
+                <ShoppingBag className="w-5 h-5 stroke-[1.75]" />
+                {cartItemCount > 0 && (
+                  <span className="absolute -top-0.5 -right-0.5 inline-flex items-center justify-center min-w-[16px] h-4 px-1 text-[10px] font-bold text-white bg-black rounded-full leading-none">
+                    {cartItemCount}
+                  </span>
+                )}
+              </Link>
             </div>
           </div>
+
+          {/* Mobile Search Bar Drawer */}
+          {isMobileSearchOpen && (
+            <div className="lg:hidden pt-3 pb-1 border-t border-gray-100 mt-2.5">
+              <div className="flex items-center bg-[#FAF8FC] border border-gray-200 rounded-xl px-3.5 py-2">
+                <Search className="w-4 h-4 text-gray-400 mr-2.5 shrink-0" />
+                <input
+                  type="text"
+                  placeholder="Search Whitely products..."
+                  className="bg-transparent text-sm text-gray-900 focus:outline-none w-full placeholder-gray-400"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  autoFocus
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    className="text-gray-400 hover:text-gray-700 p-0.5 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                )}
+              </div>
+              {searchQuery && (
+                <div className="mt-2 bg-white border border-gray-100 rounded-xl shadow-md overflow-hidden max-h-[260px] overflow-y-auto">
+                  {filteredProducts.length > 0 ? (
+                    filteredProducts.map((product, idx) => (
+                      <Link
+                        key={idx}
+                        href={`/products/${product.slug}`}
+                        onClick={() => {
+                          setIsMobileSearchOpen(false)
+                          setSearchQuery('')
+                        }}
+                        className="flex items-center px-3.5 py-2.5 hover:bg-[#FAF8FC] border-b border-gray-100 last:border-0"
+                      >
+                        <div className="w-9 h-9 rounded-lg overflow-hidden bg-[#FAF8FC] relative shrink-0 border border-gray-100">
+                          <Image src={product.image} alt={product.name} fill sizes="36px" className="object-cover" />
+                        </div>
+                        <span className="ml-3 text-sm text-gray-900 font-sans font-medium">{product.name}</span>
+                      </Link>
+                    ))
+                  ) : (
+                    <p className="px-4 py-3 text-xs text-gray-500 text-center font-sans">
+                      No products found
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </nav>
 
       {/* Announcement bar below navbar */}
+      {showAnnouncements && (
       <div className="w-full py-2 overflow-hidden relative bg-brand-ink">
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -translate-x-full animate-[shimmer_2s_infinite] pointer-events-none"></div>
         <div className="overflow-hidden w-full flex items-center">
@@ -246,8 +312,9 @@ export default function Navbar() {
           </div>
         </div>
       </div>
+      )}
 
-      {/* Mobile Menu - Slide-in from Right/Bottom Drawer Style */}
+      {/* Mobile Menu - Slide-in from Left Drawer */}
       <div 
         className={`lg:hidden fixed inset-0 z-[100] bg-brand-ink/20 backdrop-blur-sm transition-opacity duration-300 ${
           isMenuOpen ? 'opacity-100' : 'opacity-0 pointer-events-none'
@@ -255,8 +322,8 @@ export default function Navbar() {
         onClick={() => setIsMenuOpen(false)}
       />
       <div 
-        className={`lg:hidden fixed top-0 right-0 h-full w-[280px] bg-brand-base shadow-2xl transition-transform duration-300 ease-in-out z-[101] rounded-l-sm flex flex-col ${
-          isMenuOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`lg:hidden fixed top-0 left-0 h-full w-[280px] bg-brand-base shadow-2xl transition-transform duration-300 ease-in-out z-[101] rounded-r-sm flex flex-col ${
+          isMenuOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
         <div className="flex items-center justify-between p-5 border-b border-brand-ink/10 shrink-0">
@@ -301,6 +368,7 @@ export default function Navbar() {
       </div>
 
       {/* Secondary Announcement Bar */}
+      {showAnnouncements && (
       <a href="#our-products" className="hidden sm:block w-full bg-brand-soft border-b border-brand-ink/10 py-2.5 px-4 relative cursor-pointer hover:bg-brand-pale transition-colors group">
         <div className="max-w-[1400px] mx-auto w-full flex items-center justify-between">
           <div className="flex items-center text-brand-ink text-xs font-sans tracking-wide pl-12 uppercase">
@@ -310,6 +378,7 @@ export default function Navbar() {
           <span className="text-brand-ink font-medium transition-transform group-hover:translate-x-1 pr-12 text-sm">→</span>
         </div>
       </a>
+      )}
     </>
   )
 }
