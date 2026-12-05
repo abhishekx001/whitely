@@ -4,10 +4,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import CurvedUnderline from './CurvedUnderline'
 import { useWhatsApp } from '../hooks/useWhatsApp'
+import { useProductOverrides } from '../lib/productOverrides'
 import { ShoppingBag, Check } from 'lucide-react'
 
 export default function FeaturedProducts() {
   const { openWhatsAppModal } = useWhatsApp()
+  const overrides = useProductOverrides()
 
   const products = [
     {
@@ -130,8 +132,16 @@ export default function FeaturedProducts() {
 
         {/* Products Grid Matching Image 1 */}
         <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
-          {products.map((product) => {
-            const productSlug = product.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+          {products.map((rawProduct) => {
+            const productSlug = rawProduct.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '')
+            const ov = overrides[productSlug]
+            const product = ov ? {
+              ...rawProduct,
+              name: ov.name || rawProduct.name,
+              image: ov.image || ov.images?.[0] || rawProduct.image,
+              indiaPrice: ov.price || rawProduct.indiaPrice,
+              indiaMRP: ov.mrp || rawProduct.indiaMRP,
+            } : rawProduct
             return (
               <div 
                 key={product.id} 
