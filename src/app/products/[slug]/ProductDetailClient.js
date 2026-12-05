@@ -212,7 +212,7 @@ export default function ProductDetailClient({ product }) {
 
             {/* Main Scrollable Image Gallery (No Arrow Overlays) */}
             <motion.div
-              className="relative w-full h-[350px] sm:h-[430px] lg:h-[500px] md:flex-1 rounded-2xl overflow-hidden border border-brand-ink/10 bg-[#FAF8FC] shadow-xs"
+              className="relative w-full h-[350px] sm:h-[430px] lg:h-[500px] md:flex-1 rounded-2xl overflow-hidden bg-white"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.4 }}
@@ -233,7 +233,7 @@ export default function ProductDetailClient({ product }) {
                       fill
                       priority={idx === 0}
                       sizes="(max-width: 1024px) 100vw, 600px"
-                      className="object-cover"
+                      className="object-contain p-2 sm:p-3"
                     />
                   </div>
                 ))}
