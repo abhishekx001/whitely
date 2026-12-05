@@ -12,28 +12,32 @@ export default function FAQSection({ compact = false }) {
 
   const faqs = [
     {
-      question: 'Are Whitely products suitable for sensitive skin?',
-      answer: 'Our products are formulated with skin-friendly ingredients, dermatologically tested, and non-comedogenic. However, everyone’s skin can react differently. If you have sensitive or reactive skin, we recommend performing a patch test before introducing any new product.',
+      question: '1. Skin Brightening, Not Skin Whitening',
+      answer: 'Whitely Beauty is formulated to support natural-looking skin brightness and improve the overall appearance of your skin. It is a skin-brightening product, not a skin-whitening cream.',
     },
     {
-      question: 'What key active ingredients do you use?',
-      answer: 'We formulate using clinically proven bio-actives including Thiamidol for melanin regulation, pure Micro-Encapsulated Retinol (0.2%), Vitamin C, Broad Spectrum SPF 50++++, and Donkey Milk with Glycerin for natural skin barrier repair.',
+      question: '2. Suitable for All Skin Types',
+      answer: 'The product is formulated for all skin types. However, individual skin types and sensitivities may vary. If you are unsure whether the product is suitable for your skin, we recommend performing a patch test before applying it to your face.',
     },
     {
-      question: 'Do Whitely products contain allergens or harsh chemicals?',
-      answer: 'No. Whitely products are 100% free from harsh bleaching agents, steroids, hydroquinone, parabens, and aggressive sulfates. We prioritize gentle, barrier-friendly formulations.',
+      question: '3. Patch Test Recommendation',
+      answer: 'Apply a small amount of the product to a discreet area of your skin, such as the inner arm. Observe the area for 24 hours. If you experience irritation, redness, itching or discomfort, discontinue use. If no reaction occurs, you may proceed with facial application as directed.',
     },
     {
-      question: 'Do you ship across India and Qatar?',
-      answer: 'Yes! We deliver across all states in India with Cash on Delivery options, as well as fast international shipping to Qatar and GCC countries.',
+      question: '4. Consistent Usage for Better Results',
+      answer: 'For optimal results, use the product consistently according to the recommended instructions. With regular use, you may notice improvements in your skin’s overall appearance. Once you achieve your desired results, reduce usage to 1–2 times per week as part of your maintenance routine.',
     },
     {
-      question: 'Should I patch-test a new product?',
-      answer: 'Yes, we always recommend applying a small pea-sized amount behind the ear or on your inner jawline for 24 hours prior to full facial application.',
+      question: '5. Age Recommendation',
+      answer: 'Recommended for individuals aged 17 years and above.',
     },
     {
-      question: 'What should I do if a product irritates my skin?',
-      answer: 'If any irritation occurs, discontinue use and rinse with cool water. You can reach out to our team immediately via WhatsApp for personalized skincare assistance.',
+      question: '6. Pregnancy & Breastfeeding Advisory',
+      answer: 'This product is not recommended for pregnant or breastfeeding women.',
+    },
+    {
+      question: '7. Important Reminder',
+      answer: 'Every individual’s skin is unique. Results may vary depending on skin type, skin condition and consistency of use. Always follow the recommended usage instructions for the best skincare experience.',
     },
   ]
 
@@ -49,7 +53,7 @@ export default function FAQSection({ compact = false }) {
           {/* Left Column: Accordion */}
           <div className="lg:col-span-7 flex flex-col items-center lg:items-start w-full">
             <h2 className={`text-2xl sm:text-3xl lg:text-4xl tracking-tight text-center lg:text-left ${compact ? 'font-semibold font-serif text-brand-ink' : 'font-bold font-sans text-gray-900'}`}>
-              Frequently Asked Questions
+              Product Information &amp; Important Usage Guidelines
             </h2>
             <CurvedUnderline className="w-28 sm:w-40 h-3 mt-2 mb-6 sm:mb-8 mx-auto lg:mx-0 text-[#6B4E9E]" />
 
@@ -83,10 +87,13 @@ export default function FAQSection({ compact = false }) {
               })}
             </div>
 
-            {/* Bottom Button (Matching Image 5) */}
+            {/* Tagline & Bottom Button */}
+            <p className="mt-6 text-xs sm:text-sm font-semibold text-[#6B4E9E] font-sans text-center lg:text-left">
+              Whitely Beauty – Care for Your Skin. Confidence in Your Glow.
+            </p>
             <button
               onClick={() => openWhatsAppModal('Hi Whitely! I have a question regarding your products.')}
-              className="mt-6 px-6 py-3 rounded-xl bg-black hover:bg-brand-deep text-white font-semibold text-xs sm:text-sm transition-all shadow-sm cursor-pointer"
+              className="mt-4 px-6 py-3 rounded-xl bg-black hover:bg-brand-deep text-white font-semibold text-xs sm:text-sm transition-all shadow-sm cursor-pointer"
             >
               Got more queries?
             </button>
