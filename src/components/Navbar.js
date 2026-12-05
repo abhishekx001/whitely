@@ -21,6 +21,12 @@ export default function Navbar({ showAnnouncements = true }) {
   const { cart } = useCart()
   const cartItemCount = cart.reduce((total, item) => total + item.quantity, 0)
 
+  const adminEmails = (process.env.NEXT_PUBLIC_ADMIN_EMAILS || 'abishek96335451@gmail.com')
+    .split(',')
+    .map((e) => e.trim().toLowerCase())
+    .filter(Boolean)
+  const isAdmin = Boolean(user?.email && adminEmails.includes(user.email.toLowerCase()))
+
   const handleLogout = async () => {
     await supabase.auth.signOut()
     setShowUserMenu(false)
@@ -197,6 +203,15 @@ export default function Navbar({ showAnnouncements = true }) {
                           </p>
                           <p className="text-xs text-brand-muted truncate font-sans">{user.email}</p>
                         </div>
+                        {isAdmin && (
+                          <Link
+                            href="/admin"
+                            onClick={() => setShowUserMenu(false)}
+                            className="block w-full text-left px-4 py-2 text-sm font-semibold text-[#6B4E9E] hover:bg-[#EDE7F6]/60 transition-colors font-sans"
+                          >
+                            Admin Dashboard
+                          </Link>
+                        )}
                         <button
                           onClick={handleLogout}
                           className="w-full text-left px-4 py-2 text-sm text-brand-ink hover:bg-brand-soft transition-colors font-sans cursor-pointer"
@@ -341,6 +356,11 @@ export default function Navbar({ showAnnouncements = true }) {
             <Link href="/#our-products" className="py-3 px-2 text-brand-ink hover:bg-brand-soft rounded-sm transition-colors" onClick={() => setIsMenuOpen(false)}>Products</Link>
             <Link href="/benefits" className="py-3 px-2 text-brand-ink hover:bg-brand-soft rounded-sm transition-colors" onClick={() => setIsMenuOpen(false)}>Benefits</Link>
             <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className="py-3 px-2 text-brand-ink hover:bg-brand-soft rounded-sm transition-colors" onClick={() => setIsMenuOpen(false)}>Contact Us</a>
+            {isAdmin && (
+              <Link href="/admin" className="py-3 px-2 text-[#6B4E9E] font-semibold hover:bg-[#EDE7F6]/60 rounded-sm transition-colors" onClick={() => setIsMenuOpen(false)}>
+                Admin Dashboard
+              </Link>
+            )}
           </div>
         </div>
 

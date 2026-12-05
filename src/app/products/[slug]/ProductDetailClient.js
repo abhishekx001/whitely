@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { motion } from 'framer-motion'
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, useMemo } from 'react'
 import { useWhatsApp } from '../../../hooks/useWhatsApp'
 import { Star, ShieldCheck, Leaf, Stethoscope, Check } from 'lucide-react'
 import TestimonialSection from '../../../components/TestimonialSection'
@@ -11,11 +11,17 @@ import ProductIngredientsSection from '../../../components/ProductIngredientsSec
 import FAQSection from '../../../components/FAQSection'
 import Link from 'next/link'
 import { products } from '../../../data/products'
+import { mergeProductOverride, useProductOverrides } from '../../../lib/productOverrides'
 import { useAuth } from '../../../context/AuthContext'
 import { useCart } from '../../../context/CartContext'
 import { useRouter } from 'next/navigation'
 
-export default function ProductDetailClient({ product }) {
+export default function ProductDetailClient({ product: initialProduct }) {
+  const overrides = useProductOverrides()
+  const product = useMemo(
+    () => mergeProductOverride(initialProduct, overrides[initialProduct?.slug]),
+    [initialProduct, overrides]
+  )
   const { openWhatsAppModal } = useWhatsApp()
   const [selectedImage, setSelectedImage] = useState(product?.image || product?.images?.[0])
   const [isScrolled, setIsScrolled] = useState(false)
